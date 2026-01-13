@@ -1,0 +1,206 @@
+@model Webchothuexeoto.ViewModels.XacNhanDatXeViewModel
+@{
+    ViewBag.Title = "Xác nh?n ??t xe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang ch?</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("DanhSach", "DatXe")">??n ??t xe</a></li>
+            <li class="breadcrumb-item active">Xác nh?n thanh toán</li>
+        </ol>
+    </nav>
+
+    <h2 class="mb-4"><i class="fas fa-credit-card me-2"></i>Xác Nh?n ??t Xe</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-car me-2"></i>Thông tin ??t xe</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(Model.ThongTinDatXe.HinhAnhXe))
+                            {
+                                <img src="@Model.ThongTinDatXe.HinhAnhXe" alt="@Model.ThongTinDatXe.TenXe" class="img-fluid rounded">
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 150px;">
+                                    <i class="fas fa-car fa-3x text-muted"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <h4>@Model.ThongTinDatXe.TenXe</h4>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><i class="fas fa-calendar-alt text-primary me-2"></i>Ngày nh?n:</td>
+                                    <td class="fw-bold">@Model.ThongTinDatXe.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-calendar-check text-success me-2"></i>Ngày tr?:</td>
+                                    <td class="fw-bold">@Model.ThongTinDatXe.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-clock text-info me-2"></i>S? ngày thuê:</td>
+                                    <td class="fw-bold">@Model.ThongTinDatXe.SoNgayThue ngày</td>
+                                </tr>
+                                @if (!string.IsNullOrEmpty(Model.ThongTinDatXe.DiaDiemNhan))
+                                {
+                                    <tr>
+                                        <td><i class="fas fa-map-marker-alt text-danger me-2"></i>Nh?n t?i:</td>
+                                        <td class="fw-bold">@Model.ThongTinDatXe.DiaDiemNhan</td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Ph??ng th?c thanh toán</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("XacNhan", "DatXe", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.ThongTinDatXe.Id)
+
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="form-check payment-option p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="PhuongThucThanhToan" id="cash" value="Cash" checked>
+                                    <label class="form-check-label w-100" for="cash">
+                                        <i class="fas fa-money-bill-wave fa-2x text-success mb-2"></i>
+                                        <h6>Ti?n m?t</h6>
+                                        <small class="text-muted">Thanh toán khi nh?n xe</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check payment-option p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="PhuongThucThanhToan" id="bank" value="BankTransfer">
+                                    <label class="form-check-label w-100" for="bank">
+                                        <i class="fas fa-university fa-2x text-primary mb-2"></i>
+                                        <h6>Chuy?n kho?n</h6>
+                                        <small class="text-muted">Chuy?n kho?n ngân hàng</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check payment-option p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="PhuongThucThanhToan" id="online" value="Online">
+                                    <label class="form-check-label w-100" for="online">
+                                        <i class="fas fa-credit-card fa-2x text-info mb-2"></i>
+                                        <h6>Online</h6>
+                                        <small class="text-muted">Th? tín d?ng/Ví ?i?n t?</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-tag me-1"></i>Mã gi?m giá (n?u có)</label>
+                            @Html.TextBoxFor(m => m.MaGiamGia, new { @class = "form-control", placeholder = "Nh?p mã gi?m giá" })
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            @Html.CheckBoxFor(m => m.DongYDieuKhoan, new { @class = "form-check-input", required = "required" })
+                            <label class="form-check-label">
+                                Tôi ?ã ??c và ??ng ý v?i <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">?i?u kho?n cho thuê xe</a>
+                            </label>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("DanhSach", "DatXe")" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Quay l?i
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check me-1"></i>Xác Nh?n ??t Xe
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Chi ti?t thanh toán</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Giá thuê/ngày:</span>
+                        <strong>@Model.ThongTinDatXe.GiaTheoNgay.ToString("N0") ?</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>S? ngày thuê:</span>
+                        <strong>@Model.ThongTinDatXe.SoNgayThue ngày</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Thành ti?n:</span>
+                        <strong>@((Model.ThongTinDatXe.GiaTheoNgay * Model.ThongTinDatXe.SoNgayThue).ToString("N0")) ?</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Gi?m giá:</span>
+                        <strong>- 0 ?</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">T?ng c?ng:</h5>
+                        <h4 class="text-primary mb-0">@Model.ThongTinDatXe.TongTien.ToString("N0") ?</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">?i?u kho?n cho thuê xe</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. ?i?u ki?n thuê xe</h6>
+                <p>Khách hàng c?n có CMND/CCCD và b?ng lái xe h?p l?.</p>
+                
+                <h6>2. Trách nhi?m</h6>
+                <p>Khách hàng ch?u trách nhi?m b?o qu?n xe trong su?t th?i gian thuê.</p>
+                
+                <h6>3. Chính sách h?y</h6>
+                <p>Mi?n phí h?y trong 24h ??u. Sau ?ó s? tính phí theo quy ??nh.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">?ã hi?u</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .payment-option {
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s;
+    }
+    .payment-option:hover {
+        border-color: #0d6efd !important;
+        background-color: #f8f9fa;
+    }
+    .payment-option .form-check-input:checked + .form-check-label {
+        color: #0d6efd;
+    }
+</style>

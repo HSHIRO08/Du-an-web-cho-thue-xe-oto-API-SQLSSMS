@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="17df7598540c45b98ea9b9bd7d02566a" Name="Diagram1" ZoomLevel="111">
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.ChatMessage" Width="1.5" PointX="4.375" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.DatXe" Width="1.5" PointX="5.75" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.HoaDon" Width="1.5" PointX="10.625" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.HoTroKhachHang" Width="1.5" PointX="7.625" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.KhachHang" Width="1.5" PointX="3.25" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.LichSuThue" Width="1.5" PointX="14.375" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.NguoiDung" Width="1.5" PointX="0.875" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.ThanhToan" Width="1.5" PointX="9.375" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChothuexeotoDBModel.Xe" Width="1.5" PointX="3" PointY="20.5" IsExpanded="true" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_ChatMessage_NguoiDung" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_DatXe_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_DatXe_Xe" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_HoaDon_DatXe" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_LichSuThue_DatXe" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_ThanhToan_DatXe" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_HoTroKhachHang_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_HoTroKhachHang_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_KhachHang_NguoiDung" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_LichSuThue_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_LichSuThue_Xe" ManuallyRouted="false" />
+        <AssociationConnector Association="ChothuexeotoDBModel.FK_Xe_NhaCungCap" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

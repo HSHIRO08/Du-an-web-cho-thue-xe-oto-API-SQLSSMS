@@ -1,0 +1,230 @@
+﻿@{
+    ViewBag.Title = "Trang chủ";
+    var xeNoiBat = ViewBag.XeNoiBat as System.Collections.Generic.List<Webchothuexeoto.ViewModels.XeViewModel>;
+}
+
+@section styles {
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 0;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .search-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,.1);
+        }
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-card i {
+            font-size: 3rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .car-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+        .car-image {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        .price-tag {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+    </style>
+}
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container text-center">
+        <h1>Thuê Xe Ô Tô Dễ Dàng & An Toàn</h1>
+        <p class="lead">Hàng trăm xe chất lượng, giá cả hợp lý, sẵn sàng cho chuyến đi của bạn</p>
+        
+        <!-- Quick Search -->
+        <div class="search-box mx-auto" style="max-width: 800px;">
+            @using (Html.BeginForm("TimKiem", "Xe", FormMethod.Get))
+            {
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label text-dark">Ngày bắt đầu</label>
+                        <input type="date" name="NgayBatDau" class="form-control form-control-lg" value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label text-dark">Ngày kết thúc</label>
+                        <input type="date" name="NgayKetThuc" class="form-control form-control-lg" value="@DateTime.Now.AddDays(3).ToString("yyyy-MM-dd")">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label text-dark">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-search me-2"></i>Tìm xe
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="mb-5">
+    <h2 class="text-center mb-4">Tại sao chọn chúng tôi?</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h5>An toàn & Bảo hiểm</h5>
+                <p class="text-muted">Tất cả xe được bảo hiểm đầy đủ</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h5>Giá tốt nhất</h5>
+                <p class="text-muted">Cam kết giá cạnh tranh nhất thị trường</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card">
+                <i class="fas fa-headset"></i>
+                <h5>Hỗ trợ 24/7</h5>
+                <p class="text-muted">Đội ngũ chăm sóc khách hàng luôn sẵn sàng</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card">
+                <i class="fas fa-check-circle"></i>
+                <h5>Đặt xe dễ dàng</h5>
+                <p class="text-muted">Quy trình đặt xe nhanh chóng, đơn giản</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Cars -->
+<div class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Xe nổi bật</h2>
+        <a href="@Url.Action("Index", "Xe")" class="btn btn-outline-primary">
+            Xem tất cả <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+    
+    <div class="row">
+        @if (xeNoiBat != null && xeNoiBat.Any())
+        {
+            foreach (var xe in xeNoiBat)
+            {
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card car-card">
+                        @if (!string.IsNullOrEmpty(xe.HinhAnh))
+                        {
+                            <img src="@xe.HinhAnh" class="car-image" alt="@xe.TenXe">
+                        }
+                        else
+                        {
+                            <div class="car-image bg-light d-flex align-items-center justify-content-center">
+                                <i class="fas fa-car fa-3x text-muted"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@xe.TenXe</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-car me-1"></i>@xe.LoaiXe
+                                <i class="fas fa-users ms-2 me-1"></i>@xe.SoChoNgoi chỗ
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="price-tag">@xe.GiaThueTheoNgay.ToString("N0")đ</div>
+                                <a href="@Url.Action("ChiTiet", "Xe", new { id = xe.Id })" class="btn btn-primary btn-sm">
+                                    Đặt ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle me-2"></i>Chưa có xe nào trong hệ thống.
+                    <a href="@Url.Action("Index", "Xe")">Xem danh sách xe</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="bg-light p-5 rounded-3 mb-5">
+    <h2 class="text-center mb-4">Quy trình thuê xe</h2>
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                1
+            </div>
+            <h5 class="mt-3">Tìm & Chọn xe</h5>
+            <p class="text-muted">Tìm kiếm và chọn xe phù hợp với nhu cầu</p>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                2
+            </div>
+            <h5 class="mt-3">Đặt xe online</h5>
+            <p class="text-muted">Điền thông tin và xác nhận đặt xe</p>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                3
+            </div>
+            <h5 class="mt-3">Thanh toán</h5>
+            <p class="text-muted">Thanh toán online an toàn, bảo mật</p>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                4
+            </div>
+            <h5 class="mt-3">Nhận xe & Đi</h5>
+            <p class="text-muted">Nhận xe tại địa điểm đã chọn và bắt đầu hành trình</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="text-center py-5">
+    <h2 class="mb-3">Sẵn sàng bắt đầu?</h2>
+    <p class="lead mb-4">Hãy đăng ký ngay để trải nghiệm dịch vụ cho thuê xe tốt nhất!</p>
+    <a href="@Url.Action("Register", "Account")" class="btn btn-primary btn-lg me-3">
+        <i class="fas fa-user-plus me-2"></i>Đăng ký ngay
+    </a>
+    <a href="@Url.Action("Index", "Xe")" class="btn btn-outline-primary btn-lg">
+        <i class="fas fa-car me-2"></i>Xem danh sách xe
+    </a>
+</div>

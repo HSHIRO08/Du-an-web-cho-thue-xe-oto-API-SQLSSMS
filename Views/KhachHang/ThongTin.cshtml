@@ -1,0 +1,118 @@
+﻿@model Webchothuexeoto.ViewModels.KhachHangViewModel
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-user-circle text-primary" style="font-size: 6rem;"></i>
+                    </div>
+                    <h4>@Model.HoTen</h4>
+                    <p class="text-muted">@Model.Email</p>
+                    @if (Model.DaXacThuc)
+                    {
+                        <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Đã xác thực</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark"><i class="fas fa-exclamation-circle me-1"></i>Chưa xác thực</span>
+                    }
+                    <hr>
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("CapNhat", "KhachHang")" class="btn btn-outline-primary">
+                            <i class="fas fa-edit me-1"></i>Cập nhật thông tin
+                        </a>
+                        <a href="@Url.Action("ChangePassword", "Account")" class="btn btn-outline-secondary">
+                            <i class="fas fa-key me-1"></i>Đổi mật khẩu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Thông tin chi tiết</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Họ tên</label>
+                            <p class="fw-bold">@Model.HoTen</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Email</label>
+                            <p class="fw-bold">@Model.Email</p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Số điện thoại</label>
+                            <p class="fw-bold">@(Model.SoDienThoai ?? "Chưa cập nhật")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Ngày sinh</label>
+                            <p class="fw-bold">@(Model.NgaySinh?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")</p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Giới tính</label>
+                            <p class="fw-bold">@(Model.GioiTinh ?? "Chưa cập nhật")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">CMND/CCCD</label>
+                            <p class="fw-bold">@(Model.CMND ?? "Chưa cập nhật")</p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Bằng lái xe</label>
+                            <p class="fw-bold">@(Model.BangLai ?? "Chưa cập nhật")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Ngày đăng ký</label>
+                            <p class="fw-bold">@Model.NgayDangKy.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="text-muted small">Địa chỉ</label>
+                            <p class="fw-bold">@(Model.DiaChiChiTiet ?? "Chưa cập nhật")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-link me-2"></i>Liên kết nhanh</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <a href="@Url.Action("DanhSach", "DatXe")" class="btn btn-outline-primary w-100 mb-2">
+                                <i class="fas fa-calendar-check me-1"></i>Đơn đặt xe
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("LichSuThue", "KhachHang")" class="btn btn-outline-success w-100 mb-2">
+                                <i class="fas fa-history me-1"></i>Lịch sử thuê
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("Index", "Xe")" class="btn btn-outline-info w-100 mb-2">
+                                <i class="fas fa-car me-1"></i>Thuê xe mới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

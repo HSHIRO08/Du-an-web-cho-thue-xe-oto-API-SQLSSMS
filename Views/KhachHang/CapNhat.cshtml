@@ -1,0 +1,87 @@
+﻿@model Webchothuexeoto.ViewModels.CapNhatThongTinKhachHangViewModel
+@{
+    ViewBag.Title = "Cập nhật thông tin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i>Cập Nhật Thông Tin Cá Nhân</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("CapNhat", "KhachHang", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-user me-1"></i>Họ tên <span class="text-danger">*</span></label>
+                                @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control", placeholder = "Nhập họ tên" })
+                                @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-phone me-1"></i>Số điện thoại <span class="text-danger">*</span></label>
+                                @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
+                                @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-id-card me-1"></i>CMND/CCCD</label>
+                                @Html.TextBoxFor(m => m.CMND, new { @class = "form-control", placeholder = "Nhập số CMND/CCCD" })
+                                @Html.ValidationMessageFor(m => m.CMND, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-car me-1"></i>Số bằng lái xe</label>
+                                @Html.TextBoxFor(m => m.BangLai, new { @class = "form-control", placeholder = "Nhập số bằng lái" })
+                                @Html.ValidationMessageFor(m => m.BangLai, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-calendar me-1"></i>Ngày sinh</label>
+                                @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                                @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="fas fa-venus-mars me-1"></i>Giới tính</label>
+                                @Html.DropDownListFor(m => m.GioiTinh, new SelectList(new[] {
+                                    new { Value = "", Text = "-- Chọn giới tính --" },
+                                    new { Value = "Nam", Text = "Nam" },
+                                    new { Value = "Nữ", Text = "Nữ" },
+                                    new { Value = "Khác", Text = "Khác" }
+                                }, "Value", "Text"), new { @class = "form-select" })
+                                @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-map-marker-alt me-1"></i>Địa chỉ chi tiết</label>
+                            @Html.TextAreaFor(m => m.DiaChiChiTiet, new { @class = "form-control", rows = 3, placeholder = "Nhập địa chỉ chi tiết" })
+                            @Html.ValidationMessageFor(m => m.DiaChiChiTiet, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("ThongTin", "KhachHang")" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>Lưu thay đổi
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

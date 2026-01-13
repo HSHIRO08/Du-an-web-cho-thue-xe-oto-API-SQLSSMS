@@ -1,0 +1,916 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ChothuexeotoDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ChatMessage">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NguoiDungId" Type="int" />
+          <Property Name="SessionId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NoiDung" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="LoaiTinNhan" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ThoiGian" Type="datetime" Nullable="false" />
+          <Property Name="DaDoc" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DatXe">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KhachHangId" Type="int" Nullable="false" />
+          <Property Name="XeId" Type="int" Nullable="false" />
+          <Property Name="NgayBatDau" Type="datetime" Nullable="false" />
+          <Property Name="NgayKetThuc" Type="datetime" Nullable="false" />
+          <Property Name="SoNgayThue" Type="int" Nullable="false" />
+          <Property Name="GiaTheoNgay" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TongTien" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DiaDiemNhan" Type="nvarchar" MaxLength="500" />
+          <Property Name="DiaDiemTra" Type="nvarchar" MaxLength="500" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NgayDat" Type="datetime" Nullable="false" />
+          <Property Name="NgayXacNhan" Type="datetime" />
+          <Property Name="NgayHoanThanh" Type="datetime" />
+        </EntityType>
+        <EntityType Name="HoaDon">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DatXeId" Type="int" Nullable="false" />
+          <Property Name="MaHoaDon" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TongTienThue" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PhiDichVu" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="GiamGia" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TongThanhToan" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="HoTroKhachHang">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KhachHangId" Type="int" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="NoiDung" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="LoaiYeuCau" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MucDoUuTien" Type="nvarchar" MaxLength="50" />
+          <Property Name="NgayTao" Type="datetime" Nullable="false" />
+          <Property Name="NgayCapNhat" Type="datetime" />
+          <Property Name="NgayGiaiQuyet" Type="datetime" />
+          <Property Name="TraLoi" Type="nvarchar(max)" />
+          <Property Name="NhanVienXuLyId" Type="int" />
+        </EntityType>
+        <EntityType Name="KhachHang">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NguoiDungId" Type="int" Nullable="false" />
+          <Property Name="CMND" Type="nvarchar" MaxLength="50" />
+          <Property Name="BangLai" Type="nvarchar" MaxLength="50" />
+          <Property Name="NgaySinh" Type="datetime" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+          <Property Name="DiaChiChiTiet" Type="nvarchar" MaxLength="500" />
+          <Property Name="DaXacThuc" Type="bit" Nullable="false" />
+          <Property Name="NgayDangKy" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LichSuThue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="XeId" Type="int" Nullable="false" />
+          <Property Name="KhachHangId" Type="int" Nullable="false" />
+          <Property Name="DatXeId" Type="int" Nullable="false" />
+          <Property Name="NgayNhanXe" Type="datetime" Nullable="false" />
+          <Property Name="NgayTraXe" Type="datetime" />
+          <Property Name="KmBatDau" Type="int" Nullable="false" />
+          <Property Name="KmKetThuc" Type="int" />
+          <Property Name="PhiPhatSinh" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GhiChuNhanXe" Type="nvarchar" MaxLength="1000" />
+          <Property Name="GhiChuTraXe" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TrangThaiXe" Type="nvarchar" MaxLength="50" />
+          <Property Name="DanhGia" Type="int" />
+          <Property Name="NhanXet" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MatKhau" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SoDienThoai" Type="nvarchar" MaxLength="20" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="500" />
+          <Property Name="VaiTro" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" Nullable="false" />
+          <Property Name="TrangThai" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DatXeId" Type="int" Nullable="false" />
+          <Property Name="MaGiaoDich" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SoTien" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PhuongThucThanhToan" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NgayThanhToan" Type="datetime" Nullable="false" />
+          <Property Name="NgayXacNhan" Type="datetime" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="Xe">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NhaCungCapId" Type="int" Nullable="false" />
+          <Property Name="TenXe" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="BienSoXe" Type="nvarchar" MaxLength="50" />
+          <Property Name="HangXe" Type="nvarchar" MaxLength="50" />
+          <Property Name="MauXe" Type="nvarchar" MaxLength="50" />
+          <Property Name="NamSanXuat" Type="int" Nullable="false" />
+          <Property Name="SoChoNgoi" Type="int" Nullable="false" />
+          <Property Name="LoaiXe" Type="nvarchar" MaxLength="50" />
+          <Property Name="GiaThueTheoNgay" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="1000" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" Nullable="false" />
+          <Property Name="NgayCapNhat" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_ChatMessage_NguoiDung">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1" />
+          <End Role="ChatMessage" Type="Self.ChatMessage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChatMessage">
+              <PropertyRef Name="NguoiDungId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DatXe_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DatXe">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DatXe_Xe">
+          <End Role="Xe" Type="Self.Xe" Multiplicity="1" />
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Xe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DatXe">
+              <PropertyRef Name="XeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoaDon_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="HoaDon" Type="Self.HoaDon" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoaDon">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoTroKhachHang_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="HoTroKhachHang" Type="Self.HoTroKhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoTroKhachHang">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoTroKhachHang_NhanVien">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1" />
+          <End Role="HoTroKhachHang" Type="Self.HoTroKhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoTroKhachHang">
+              <PropertyRef Name="NhanVienXuLyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KhachHang_NguoiDung">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="KhachHang">
+              <PropertyRef Name="NguoiDungId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_Xe">
+          <End Role="Xe" Type="Self.Xe" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Xe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="XeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ThanhToan_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Xe_NhaCungCap">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="Xe" Type="Self.Xe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Xe">
+              <PropertyRef Name="NhaCungCapId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ChothuexeotoDBModelStoreContainer">
+          <EntitySet Name="ChatMessage" EntityType="Self.ChatMessage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DatXe" EntityType="Self.DatXe" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HoaDon" EntityType="Self.HoaDon" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HoTroKhachHang" EntityType="Self.HoTroKhachHang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KhachHang" EntityType="Self.KhachHang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichSuThue" EntityType="Self.LichSuThue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThanhToan" EntityType="Self.ThanhToan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Xe" EntityType="Self.Xe" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ChatMessage_NguoiDung" Association="Self.FK_ChatMessage_NguoiDung">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="ChatMessage" EntitySet="ChatMessage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DatXe_KhachHang" Association="Self.FK_DatXe_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHang" />
+            <End Role="DatXe" EntitySet="DatXe" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DatXe_Xe" Association="Self.FK_DatXe_Xe">
+            <End Role="Xe" EntitySet="Xe" />
+            <End Role="DatXe" EntitySet="DatXe" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoaDon_DatXe" Association="Self.FK_HoaDon_DatXe">
+            <End Role="DatXe" EntitySet="DatXe" />
+            <End Role="HoaDon" EntitySet="HoaDon" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoTroKhachHang_KhachHang" Association="Self.FK_HoTroKhachHang_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHang" />
+            <End Role="HoTroKhachHang" EntitySet="HoTroKhachHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoTroKhachHang_NhanVien" Association="Self.FK_HoTroKhachHang_NhanVien">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="HoTroKhachHang" EntitySet="HoTroKhachHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KhachHang_NguoiDung" Association="Self.FK_KhachHang_NguoiDung">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="KhachHang" EntitySet="KhachHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_DatXe" Association="Self.FK_LichSuThue_DatXe">
+            <End Role="DatXe" EntitySet="DatXe" />
+            <End Role="LichSuThue" EntitySet="LichSuThue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_KhachHang" Association="Self.FK_LichSuThue_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHang" />
+            <End Role="LichSuThue" EntitySet="LichSuThue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_Xe" Association="Self.FK_LichSuThue_Xe">
+            <End Role="Xe" EntitySet="Xe" />
+            <End Role="LichSuThue" EntitySet="LichSuThue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ThanhToan_DatXe" Association="Self.FK_ThanhToan_DatXe">
+            <End Role="DatXe" EntitySet="DatXe" />
+            <End Role="ThanhToan" EntitySet="ThanhToan" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Xe_NhaCungCap" Association="Self.FK_Xe_NhaCungCap">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="Xe" EntitySet="Xe" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ChothuexeotoDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ChatMessage">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NguoiDungId" Type="Int32" />
+          <Property Name="SessionId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LoaiTinNhan" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ThoiGian" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DaDoc" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK_ChatMessage_NguoiDung" FromRole="ChatMessage" ToRole="NguoiDung" />
+        </EntityType>
+        <EntityType Name="DatXe">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KhachHangId" Type="Int32" Nullable="false" />
+          <Property Name="XeId" Type="Int32" Nullable="false" />
+          <Property Name="NgayBatDau" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayKetThuc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SoNgayThue" Type="Int32" Nullable="false" />
+          <Property Name="GiaTheoNgay" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TongTien" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DiaDiemNhan" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DiaDiemTra" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgayDat" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayXacNhan" Type="DateTime" Precision="3" />
+          <Property Name="NgayHoanThanh" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK_DatXe_KhachHang" FromRole="DatXe" ToRole="KhachHang" />
+          <NavigationProperty Name="Xe" Relationship="Self.FK_DatXe_Xe" FromRole="DatXe" ToRole="Xe" />
+          <NavigationProperty Name="HoaDons" Relationship="Self.FK_HoaDon_DatXe" FromRole="DatXe" ToRole="HoaDon" />
+          <NavigationProperty Name="LichSuThues" Relationship="Self.FK_LichSuThue_DatXe" FromRole="DatXe" ToRole="LichSuThue" />
+          <NavigationProperty Name="ThanhToans" Relationship="Self.FK_ThanhToan_DatXe" FromRole="DatXe" ToRole="ThanhToan" />
+        </EntityType>
+        <EntityType Name="HoaDon">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DatXeId" Type="Int32" Nullable="false" />
+          <Property Name="MaHoaDon" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TongTienThue" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PhiDichVu" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="GiamGia" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TongThanhToan" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GhiChu" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DatXe" Relationship="Self.FK_HoaDon_DatXe" FromRole="HoaDon" ToRole="DatXe" />
+        </EntityType>
+        <EntityType Name="HoTroKhachHang">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KhachHangId" Type="Int32" Nullable="false" />
+          <Property Name="TieuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LoaiYeuCau" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MucDoUuTien" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayCapNhat" Type="DateTime" Precision="3" />
+          <Property Name="NgayGiaiQuyet" Type="DateTime" Precision="3" />
+          <Property Name="TraLoi" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NhanVienXuLyId" Type="Int32" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK_HoTroKhachHang_KhachHang" FromRole="HoTroKhachHang" ToRole="KhachHang" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK_HoTroKhachHang_NhanVien" FromRole="HoTroKhachHang" ToRole="NguoiDung" />
+        </EntityType>
+        <EntityType Name="KhachHang">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NguoiDungId" Type="Int32" Nullable="false" />
+          <Property Name="CMND" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BangLai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="3" />
+          <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChiChiTiet" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DaXacThuc" Type="Boolean" Nullable="false" />
+          <Property Name="NgayDangKy" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="DatXes" Relationship="Self.FK_DatXe_KhachHang" FromRole="KhachHang" ToRole="DatXe" />
+          <NavigationProperty Name="HoTroKhachHangs" Relationship="Self.FK_HoTroKhachHang_KhachHang" FromRole="KhachHang" ToRole="HoTroKhachHang" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK_KhachHang_NguoiDung" FromRole="KhachHang" ToRole="NguoiDung" />
+          <NavigationProperty Name="LichSuThues" Relationship="Self.FK_LichSuThue_KhachHang" FromRole="KhachHang" ToRole="LichSuThue" />
+        </EntityType>
+        <EntityType Name="LichSuThue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="XeId" Type="Int32" Nullable="false" />
+          <Property Name="KhachHangId" Type="Int32" Nullable="false" />
+          <Property Name="DatXeId" Type="Int32" Nullable="false" />
+          <Property Name="NgayNhanXe" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayTraXe" Type="DateTime" Precision="3" />
+          <Property Name="KmBatDau" Type="Int32" Nullable="false" />
+          <Property Name="KmKetThuc" Type="Int32" />
+          <Property Name="PhiPhatSinh" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GhiChuNhanXe" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChuTraXe" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThaiXe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DanhGia" Type="Int32" />
+          <Property Name="NhanXet" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DatXe" Relationship="Self.FK_LichSuThue_DatXe" FromRole="LichSuThue" ToRole="DatXe" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK_LichSuThue_KhachHang" FromRole="LichSuThue" ToRole="KhachHang" />
+          <NavigationProperty Name="Xe" Relationship="Self.FK_LichSuThue_Xe" FromRole="LichSuThue" ToRole="Xe" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="VaiTro" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TrangThai" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ChatMessages" Relationship="Self.FK_ChatMessage_NguoiDung" FromRole="NguoiDung" ToRole="ChatMessage" />
+          <NavigationProperty Name="HoTroKhachHangs" Relationship="Self.FK_HoTroKhachHang_NhanVien" FromRole="NguoiDung" ToRole="HoTroKhachHang" />
+          <NavigationProperty Name="KhachHangs" Relationship="Self.FK_KhachHang_NguoiDung" FromRole="NguoiDung" ToRole="KhachHang" />
+          <NavigationProperty Name="Xes" Relationship="Self.FK_Xe_NhaCungCap" FromRole="NguoiDung" ToRole="Xe" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DatXeId" Type="Int32" Nullable="false" />
+          <Property Name="MaGiaoDich" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SoTien" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PhuongThucThanhToan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgayThanhToan" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayXacNhan" Type="DateTime" Precision="3" />
+          <Property Name="GhiChu" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DatXe" Relationship="Self.FK_ThanhToan_DatXe" FromRole="ThanhToan" ToRole="DatXe" />
+        </EntityType>
+        <EntityType Name="Xe">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NhaCungCapId" Type="Int32" Nullable="false" />
+          <Property Name="TenXe" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BienSoXe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HangXe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MauXe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NamSanXuat" Type="Int32" Nullable="false" />
+          <Property Name="SoChoNgoi" Type="Int32" Nullable="false" />
+          <Property Name="LoaiXe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GiaThueTheoNgay" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MoTa" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NgayCapNhat" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DatXes" Relationship="Self.FK_DatXe_Xe" FromRole="Xe" ToRole="DatXe" />
+          <NavigationProperty Name="LichSuThues" Relationship="Self.FK_LichSuThue_Xe" FromRole="Xe" ToRole="LichSuThue" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK_Xe_NhaCungCap" FromRole="Xe" ToRole="NguoiDung" />
+        </EntityType>
+        <Association Name="FK_ChatMessage_NguoiDung">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1" />
+          <End Role="ChatMessage" Type="Self.ChatMessage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChatMessage">
+              <PropertyRef Name="NguoiDungId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DatXe_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DatXe">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DatXe_Xe">
+          <End Role="Xe" Type="Self.Xe" Multiplicity="1" />
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Xe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DatXe">
+              <PropertyRef Name="XeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoaDon_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="HoaDon" Type="Self.HoaDon" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoaDon">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ThanhToan_DatXe">
+          <End Role="DatXe" Type="Self.DatXe" Multiplicity="1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatXe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="DatXeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoTroKhachHang_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="HoTroKhachHang" Type="Self.HoTroKhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoTroKhachHang">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HoTroKhachHang_NhanVien">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1" />
+          <End Role="HoTroKhachHang" Type="Self.HoTroKhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="HoTroKhachHang">
+              <PropertyRef Name="NhanVienXuLyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KhachHang_NguoiDung">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="KhachHang">
+              <PropertyRef Name="NguoiDungId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_KhachHang">
+          <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KhachHang">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="KhachHangId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSuThue_Xe">
+          <End Role="Xe" Type="Self.Xe" Multiplicity="1" />
+          <End Role="LichSuThue" Type="Self.LichSuThue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Xe">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="LichSuThue">
+              <PropertyRef Name="XeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Xe_NhaCungCap">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="Xe" Type="Self.Xe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Xe">
+              <PropertyRef Name="NhaCungCapId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ChothuexeotoDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ChatMessages" EntityType="Self.ChatMessage" />
+          <EntitySet Name="DatXes" EntityType="Self.DatXe" />
+          <EntitySet Name="HoaDons" EntityType="Self.HoaDon" />
+          <EntitySet Name="HoTroKhachHangs" EntityType="Self.HoTroKhachHang" />
+          <EntitySet Name="KhachHangs" EntityType="Self.KhachHang" />
+          <EntitySet Name="LichSuThues" EntityType="Self.LichSuThue" />
+          <EntitySet Name="NguoiDungs" EntityType="Self.NguoiDung" />
+          <EntitySet Name="ThanhToans" EntityType="Self.ThanhToan" />
+          <EntitySet Name="Xes" EntityType="Self.Xe" />
+          <AssociationSet Name="FK_ChatMessage_NguoiDung" Association="Self.FK_ChatMessage_NguoiDung">
+            <End Role="NguoiDung" EntitySet="NguoiDungs" />
+            <End Role="ChatMessage" EntitySet="ChatMessages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DatXe_KhachHang" Association="Self.FK_DatXe_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHangs" />
+            <End Role="DatXe" EntitySet="DatXes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DatXe_Xe" Association="Self.FK_DatXe_Xe">
+            <End Role="Xe" EntitySet="Xes" />
+            <End Role="DatXe" EntitySet="DatXes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoaDon_DatXe" Association="Self.FK_HoaDon_DatXe">
+            <End Role="DatXe" EntitySet="DatXes" />
+            <End Role="HoaDon" EntitySet="HoaDons" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_DatXe" Association="Self.FK_LichSuThue_DatXe">
+            <End Role="DatXe" EntitySet="DatXes" />
+            <End Role="LichSuThue" EntitySet="LichSuThues" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ThanhToan_DatXe" Association="Self.FK_ThanhToan_DatXe">
+            <End Role="DatXe" EntitySet="DatXes" />
+            <End Role="ThanhToan" EntitySet="ThanhToans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoTroKhachHang_KhachHang" Association="Self.FK_HoTroKhachHang_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHangs" />
+            <End Role="HoTroKhachHang" EntitySet="HoTroKhachHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HoTroKhachHang_NhanVien" Association="Self.FK_HoTroKhachHang_NhanVien">
+            <End Role="NguoiDung" EntitySet="NguoiDungs" />
+            <End Role="HoTroKhachHang" EntitySet="HoTroKhachHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KhachHang_NguoiDung" Association="Self.FK_KhachHang_NguoiDung">
+            <End Role="NguoiDung" EntitySet="NguoiDungs" />
+            <End Role="KhachHang" EntitySet="KhachHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_KhachHang" Association="Self.FK_LichSuThue_KhachHang">
+            <End Role="KhachHang" EntitySet="KhachHangs" />
+            <End Role="LichSuThue" EntitySet="LichSuThues" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSuThue_Xe" Association="Self.FK_LichSuThue_Xe">
+            <End Role="Xe" EntitySet="Xes" />
+            <End Role="LichSuThue" EntitySet="LichSuThues" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Xe_NhaCungCap" Association="Self.FK_Xe_NhaCungCap">
+            <End Role="NguoiDung" EntitySet="NguoiDungs" />
+            <End Role="Xe" EntitySet="Xes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ChothuexeotoDBModelStoreContainer" CdmEntityContainer="ChothuexeotoDBEntities">
+          <EntitySetMapping Name="ChatMessages">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.ChatMessage">
+              <MappingFragment StoreEntitySet="ChatMessage">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="NguoiDungId" ColumnName="NguoiDungId" />
+                <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="LoaiTinNhan" ColumnName="LoaiTinNhan" />
+                <ScalarProperty Name="ThoiGian" ColumnName="ThoiGian" />
+                <ScalarProperty Name="DaDoc" ColumnName="DaDoc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DatXes">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.DatXe">
+              <MappingFragment StoreEntitySet="DatXe">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="KhachHangId" ColumnName="KhachHangId" />
+                <ScalarProperty Name="XeId" ColumnName="XeId" />
+                <ScalarProperty Name="NgayBatDau" ColumnName="NgayBatDau" />
+                <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+                <ScalarProperty Name="SoNgayThue" ColumnName="SoNgayThue" />
+                <ScalarProperty Name="GiaTheoNgay" ColumnName="GiaTheoNgay" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="DiaDiemNhan" ColumnName="DiaDiemNhan" />
+                <ScalarProperty Name="DiaDiemTra" ColumnName="DiaDiemTra" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="NgayDat" ColumnName="NgayDat" />
+                <ScalarProperty Name="NgayXacNhan" ColumnName="NgayXacNhan" />
+                <ScalarProperty Name="NgayHoanThanh" ColumnName="NgayHoanThanh" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HoaDons">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.HoaDon">
+              <MappingFragment StoreEntitySet="HoaDon">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DatXeId" ColumnName="DatXeId" />
+                <ScalarProperty Name="MaHoaDon" ColumnName="MaHoaDon" />
+                <ScalarProperty Name="TongTienThue" ColumnName="TongTienThue" />
+                <ScalarProperty Name="PhiDichVu" ColumnName="PhiDichVu" />
+                <ScalarProperty Name="GiamGia" ColumnName="GiamGia" />
+                <ScalarProperty Name="TongThanhToan" ColumnName="TongThanhToan" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HoTroKhachHangs">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.HoTroKhachHang">
+              <MappingFragment StoreEntitySet="HoTroKhachHang">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="KhachHangId" ColumnName="KhachHangId" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="LoaiYeuCau" ColumnName="LoaiYeuCau" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="MucDoUuTien" ColumnName="MucDoUuTien" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+                <ScalarProperty Name="NgayGiaiQuyet" ColumnName="NgayGiaiQuyet" />
+                <ScalarProperty Name="TraLoi" ColumnName="TraLoi" />
+                <ScalarProperty Name="NhanVienXuLyId" ColumnName="NhanVienXuLyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KhachHangs">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.KhachHang">
+              <MappingFragment StoreEntitySet="KhachHang">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="NguoiDungId" ColumnName="NguoiDungId" />
+                <ScalarProperty Name="CMND" ColumnName="CMND" />
+                <ScalarProperty Name="BangLai" ColumnName="BangLai" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="DiaChiChiTiet" ColumnName="DiaChiChiTiet" />
+                <ScalarProperty Name="DaXacThuc" ColumnName="DaXacThuc" />
+                <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LichSuThues">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.LichSuThue">
+              <MappingFragment StoreEntitySet="LichSuThue">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="XeId" ColumnName="XeId" />
+                <ScalarProperty Name="KhachHangId" ColumnName="KhachHangId" />
+                <ScalarProperty Name="DatXeId" ColumnName="DatXeId" />
+                <ScalarProperty Name="NgayNhanXe" ColumnName="NgayNhanXe" />
+                <ScalarProperty Name="NgayTraXe" ColumnName="NgayTraXe" />
+                <ScalarProperty Name="KmBatDau" ColumnName="KmBatDau" />
+                <ScalarProperty Name="KmKetThuc" ColumnName="KmKetThuc" />
+                <ScalarProperty Name="PhiPhatSinh" ColumnName="PhiPhatSinh" />
+                <ScalarProperty Name="GhiChuNhanXe" ColumnName="GhiChuNhanXe" />
+                <ScalarProperty Name="GhiChuTraXe" ColumnName="GhiChuTraXe" />
+                <ScalarProperty Name="TrangThaiXe" ColumnName="TrangThaiXe" />
+                <ScalarProperty Name="DanhGia" ColumnName="DanhGia" />
+                <ScalarProperty Name="NhanXet" ColumnName="NhanXet" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NguoiDungs">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.NguoiDung">
+              <MappingFragment StoreEntitySet="NguoiDung">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThanhToans">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.ThanhToan">
+              <MappingFragment StoreEntitySet="ThanhToan">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DatXeId" ColumnName="DatXeId" />
+                <ScalarProperty Name="MaGiaoDich" ColumnName="MaGiaoDich" />
+                <ScalarProperty Name="SoTien" ColumnName="SoTien" />
+                <ScalarProperty Name="PhuongThucThanhToan" ColumnName="PhuongThucThanhToan" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="NgayThanhToan" ColumnName="NgayThanhToan" />
+                <ScalarProperty Name="NgayXacNhan" ColumnName="NgayXacNhan" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Xes">
+            <EntityTypeMapping TypeName="ChothuexeotoDBModel.Xe">
+              <MappingFragment StoreEntitySet="Xe">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="NhaCungCapId" ColumnName="NhaCungCapId" />
+                <ScalarProperty Name="TenXe" ColumnName="TenXe" />
+                <ScalarProperty Name="BienSoXe" ColumnName="BienSoXe" />
+                <ScalarProperty Name="HangXe" ColumnName="HangXe" />
+                <ScalarProperty Name="MauXe" ColumnName="MauXe" />
+                <ScalarProperty Name="NamSanXuat" ColumnName="NamSanXuat" />
+                <ScalarProperty Name="SoChoNgoi" ColumnName="SoChoNgoi" />
+                <ScalarProperty Name="LoaiXe" ColumnName="LoaiXe" />
+                <ScalarProperty Name="GiaThueTheoNgay" ColumnName="GiaThueTheoNgay" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

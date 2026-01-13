@@ -1,0 +1,160 @@
+@model Webchothuexeoto.ViewModels.DatXeViewModel
+@{
+    ViewBag.Title = "Chi ti?t ??n ??t xe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    var statusClass = Model.TrangThai == "Pending" ? "warning" : 
+                    Model.TrangThai == "Confirmed" ? "info" : 
+                    Model.TrangThai == "InProgress" ? "primary" : 
+                    Model.TrangThai == "Completed" ? "success" : "danger";
+    
+    var statusText = Model.TrangThai == "Pending" ? "Ch? xác nh?n" : 
+                   Model.TrangThai == "Confirmed" ? "?ã xác nh?n" : 
+                   Model.TrangThai == "InProgress" ? "?ang thuê" : 
+                   Model.TrangThai == "Completed" ? "Hoàn thành" : "?ã h?y";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang ch?</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("DanhSach", "DatXe")">??n ??t xe</a></li>
+            <li class="breadcrumb-item active">Chi ti?t</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-file-alt me-2"></i>Chi Ti?t ??n ??t Xe</h2>
+        <span class="badge bg-@statusClass fs-6">@statusText</span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Thông tin xe -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-car me-2"></i>Thông tin xe</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(Model.HinhAnhXe))
+                            {
+                                <img src="@Model.HinhAnhXe" alt="@Model.TenXe" class="img-fluid rounded">
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 150px;">
+                                    <i class="fas fa-car fa-3x text-muted"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <h4>@Model.TenXe</h4>
+                            <p class="text-muted mb-2">@Model.BienSoXe</p>
+                            <a href="@Url.Action("ChiTiet", "Xe", new { id = Model.XeId })" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye me-1"></i>Xem xe
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin thuê -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Thông tin thuê</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-hashtag me-2"></i>Mã ??n:</strong> DX@Model.Id.ToString("D6")</p>
+                            <p><strong><i class="fas fa-calendar me-2"></i>Ngày ??t:</strong> @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                            <p><strong><i class="fas fa-calendar-alt me-2"></i>Ngày nh?n:</strong> @Model.NgayBatDau.ToString("dd/MM/yyyy")</p>
+                            <p><strong><i class="fas fa-calendar-check me-2"></i>Ngày tr?:</strong> @Model.NgayKetThuc.ToString("dd/MM/yyyy")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-clock me-2"></i>S? ngày thuê:</strong> @Model.SoNgayThue ngày</p>
+                            @if (!string.IsNullOrEmpty(Model.DiaDiemNhan))
+                            {
+                                <p><strong><i class="fas fa-map-marker-alt me-2"></i>Nh?n t?i:</strong> @Model.DiaDiemNhan</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.DiaDiemTra))
+                            {
+                                <p><strong><i class="fas fa-map-marker me-2"></i>Tr? t?i:</strong> @Model.DiaDiemTra</p>
+                            }
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.GhiChu))
+                    {
+                        <hr>
+                        <p><strong><i class="fas fa-sticky-note me-2"></i>Ghi chú:</strong></p>
+                        <p class="text-muted">@Model.GhiChu</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Hành ??ng -->
+            @if (Model.TrangThai == "Pending" || Model.TrangThai == "Confirmed")
+            {
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("DanhSach", "DatXe")" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Quay l?i
+                            </a>
+                            @using (Html.BeginForm("Huy", "DatXe", new { id = Model.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('B?n có ch?c mu?n h?y ??n này?')">
+                                    <i class="fas fa-times me-1"></i>H?y ??n
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <!-- Chi ti?t thanh toán -->
+            <div class="card shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Chi ti?t thanh toán</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Giá thuê/ngày:</span>
+                        <strong>@Model.GiaTheoNgay.ToString("N0") ?</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>S? ngày thuê:</span>
+                        <strong>@Model.SoNgayThue ngày</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Thành ti?n:</span>
+                        <strong>@((Model.GiaTheoNgay * Model.SoNgayThue).ToString("N0")) ?</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">T?ng c?ng:</h5>
+                        <h4 class="text-primary mb-0">@Model.TongTien.ToString("N0") ?</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- H? tr? -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-body text-center">
+                    <i class="fas fa-headset fa-2x text-primary mb-2"></i>
+                    <h6>C?n h? tr??</h6>
+                    <p class="small text-muted">Liên h? hotline: 1900 1234</p>
+                    <a href="@Url.Action("LienHe", "Home")" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-phone me-1"></i>Liên h?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

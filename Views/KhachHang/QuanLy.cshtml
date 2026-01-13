@@ -1,0 +1,67 @@
+﻿@model System.Collections.Generic.List<Webchothuexeoto.ViewModels.KhachHangViewModel>
+@{
+    ViewBag.Title = "Quản lý khách hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-users me-2"></i>Quản Lý Khách Hàng</h2>
+        <span class="badge bg-primary fs-6">@Model.Count khách hàng</span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>CMND/CCCD</th>
+                            <th>Bằng lái</th>
+                            <th>Xác thực</th>
+                            <th>Ngày đăng ký</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="fw-bold">@item.HoTen</td>
+                                <td>@item.Email</td>
+                                <td>@(item.SoDienThoai ?? "-")</td>
+                                <td>@(item.CMND ?? "-")</td>
+                                <td>@(item.BangLai ?? "-")</td>
+                                <td>
+                                    @if (item.DaXacThuc)
+                                    {
+                                        <span class="badge bg-success"><i class="fas fa-check"></i> Đã xác thực</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="fas fa-clock"></i> Chờ xác thực</span>
+                                    }
+                                </td>
+                                <td>@item.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @using (Html.BeginForm("XacThuc", "KhachHang", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm @(item.DaXacThuc ? "btn-outline-warning" : "btn-outline-success")" title="@(item.DaXacThuc ? "Hủy xác thực" : "Xác thực")">
+                                            <i class="fas @(item.DaXacThuc ? "fa-times" : "fa-check")"></i>
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
